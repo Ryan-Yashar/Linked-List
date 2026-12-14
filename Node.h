@@ -1,6 +1,6 @@
 class Node {
   private:
-    Node* next;
+    Node* next = nullptr;
     Student* student;
   public:
     Node();
