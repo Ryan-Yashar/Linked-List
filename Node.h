@@ -3,7 +3,7 @@ class Node {
     Node* next = nullptr;
     Student* student;
   public:
-    Node();
+    Node(Student* student);
     Node* getNext();
     void setNext(Node* node);
     ~Node() = default;
