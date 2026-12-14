@@ -6,5 +6,5 @@ class Node {
     Node();
     Node* getNext();
     void setNext(Node* node);
-    ~Node();
+    ~Node() = default;
 }
