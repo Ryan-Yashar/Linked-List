@@ -1,3 +1,8 @@
+#pragma once
+
+#include <cstddef>
+#include <iostream>
+
 class StringNode {
   private:
     char atNode;
@@ -5,7 +10,9 @@ class StringNode {
     StringNode* previousNode;
   public:
     StringNode(StringNode* previousNode, char atNode) : previousNode(previousNode), atNode(atNode) {}
-    void setNext(StringNode* nextNode) : nextNode(nextNode) {}
+    void setNext(StringNode* next) {
+      this->nextNode = next;
+    }
     StringNode* next() {
       return this->nextNode;
     }
@@ -62,7 +69,7 @@ class String {
         if (current == node) {
           return i;
         }
-        current = current->next()
+        current = current->next();
       }
       return -1;
     }
@@ -104,7 +111,7 @@ class String {
         delete previous;
       }
     }
-}
+};
 ostream& operator<<(ostream& os, const String& string) {
   StringNode* current = string.getNode(0);
   if (current == nullptr) {
