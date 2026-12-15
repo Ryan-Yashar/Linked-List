@@ -1,40 +1,94 @@
 //single char in a string. 
-class String {
+/*behavior:
+String myString("hello");
+cout << myString; //result: hello
+String otherString("hello");
+String alsoOtherString("goodbye");
+if (myString == otherString) {
+  cout << "match"; //matched
+}
+if (myString == alsoOtherString) {
+  cout << "match"; //not matched
+}
+myString = myString+otherString; //myString == "hellohello"
+cout << myString.get(5); //returns 'h'
+*/
+//this is a single item in a String class
+class StringNode {
   private:
     char atNode;
-    String* nextNode = nullptr;
-    String* previousNode;
-    String* firstNode;
+    StringNode* nextNode = nullptr;
+    StringNode* previousNode;
   public:
-    String(String* firstNode, String* previousNode, char atNode) : firstNode(firstNode), previousNode(previousNode), atNode(atNode) {}
-    void setNext(String* nextNode) : nextNode(nextNode) {}
-    String* first() {
-      return this->firstNode;
-    }
-    String* next() {
+    StringNode(StringNode* previousNode, char atNode) : previousNode(previousNode), atNode(atNode) {}
+    void setNext(StringNode* nextNode) : nextNode(nextNode) {}
+    StringNode* next() {
       return this->nextNode;
     }
-    String* previous() {
+    StringNode* previous() {
       return this->previousNode;
-    }
-    String* nodeAt(int pos) {
-      String* current = this->getFirst();
-      for (int i = 0; i<pos; i++) {
-        current = current->next();
-      }
-    }
-    char charAt(int pos) {
-      return nodeAt(pos)->getChar();
     }
     char getChar() {
       return this->atNode;
     }
+    void setChar(char ch) {
+      this->atNode = ch;
+    }
+    ~StringNode() = default;
 };
-ostream& operator<<(ostream os, const String* string) {
-  current = string->first();
-  while (string->next() != nullptr) {
-    current = current->next();
+class String {
+  private:
+    StringNode* firstNode;
+  public:
+    String(const char* input) {
+      if (input == nullptr || input[0] == '\0') {
+        firstNode = nullptr;
+        return;
+      }
+      firstNode = new StringNode(nullptr, input[0]);
+      StringNode* previous;
+      StringNode* current = firstNode;
+      for (size_t i=1; input[i] != '\0'; i++) {
+        previous = current;
+        current = new StringNode(previous, input[i]);
+        previous->setNext(current);
+      }
+    }
+    char get(int loc) const {
+      StringNode* node = this->getNode(loc);
+      if (node != nullptr) {
+        return node->getChar();
+      } else {
+        return '\0';
+      }
+    }
+    StringNode* getNode(int loc) const {
+      if (loc < 0) {
+        return nullptr;
+      }
+      StringNode* current = firstNode;
+      for (int i=0; i<loc && current != nullptr; i++) {
+        current = current->next();
+      }
+      return current;
+    }
+    ~String() {
+      StringNode* current = firstNode;
+      while (current != nullptr) {
+        previous = current;
+        current = current->next();
+        delete previous;
+      }
+    }
+}
+ostream& operator<<(ostream& os, const String& string) {
+  StringNode* current = string->getNode(0);
+  if (current == nullptr) {
+    return os; //no text found
+  }
+  while (current != nullptr) {
     os << current->getChar();
+    current = current->next();
   }
   return os;
 }
