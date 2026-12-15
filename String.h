@@ -1,18 +1,3 @@
-//single char in a string. 
-/*behavior:
-String myString("hello");
-cout << myString; //result: hello
-String otherString("hello");
-String alsoOtherString("goodbye");
-if (myString == otherString) {
-  cout << "match"; //matched
-}
-if (myString == alsoOtherString) {
-  cout << "match"; //not matched
-}
-cout << myString.get(5); //returns 'h'
-*/
-//this is a single item in a String class
 class StringNode {
   private:
     char atNode;
@@ -71,6 +56,16 @@ class String {
         previous->setNext(current);
       }
     }
+    int index(StringNode* node) const {
+      StringNode* current = this->firstNode;
+      for (int i=0; current != nullptr; i++) {
+        if (current == node) {
+          return i;
+        }
+        current = current->next()
+      }
+      return -1;
+    }
     char get(int loc) const {
       StringNode* node = this->getNode(loc);
       if (node != nullptr) {
@@ -89,15 +84,16 @@ class String {
       }
       return current;
     }
-    int getFirst(char ch) const {
-      StringNode* current = this->firstNode;
-      for (int i=0; current != nullptr; i++ ) {
+    //takes a StringNode and a char to be found, then returns the StringNode it exists at
+    StringNode* getFirst(StringNode* start, char ch) const {
+      StringNode* current = start;
+      while (current != nullptr) {
         if (current->getChar() == ch) {
-          return i;
+          return current;
         }
         current = current->next();
       }
-      return -1;
+      return nullptr;
     }
     ~String() {
       StringNode* previous = nullptr;
