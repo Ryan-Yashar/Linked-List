@@ -10,7 +10,6 @@ if (myString == otherString) {
 if (myString == alsoOtherString) {
   cout << "match"; //not matched
 }
-myString = myString+otherString; //myString == "hellohello"
 cout << myString.get(5); //returns 'h'
 */
 //this is a single item in a String class
@@ -89,6 +88,16 @@ class String {
         current = current->next();
       }
       return current;
+    }
+    int getFirst(char ch) const {
+      StringNode* current = this->firstNode;
+      for (int i=0; current != nullptr; i++ ) {
+        if (current->getChar() == ch) {
+          return i;
+        }
+        current = current->next();
+      }
+      return -1;
     }
     ~String() {
       StringNode* previous = nullptr;
