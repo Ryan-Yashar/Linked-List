@@ -3,6 +3,8 @@
 #include <cstddef>
 #include <iostream>
 
+using namespace std;
+
 class StringNode {
   private:
     char atNode;
