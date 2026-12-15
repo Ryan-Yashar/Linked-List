@@ -42,15 +42,33 @@ class String {
   public:
     String(const char* input) {
       if (input == nullptr || input[0] == '\0') {
-        firstNode = nullptr;
+        this->firstNode = nullptr;
         return;
       }
-      firstNode = new StringNode(nullptr, input[0]);
+      this->firstNode = new StringNode(nullptr, input[0]);
       StringNode* previous;
-      StringNode* current = firstNode;
+      StringNode* current = this->firstNode;
       for (size_t i=1; input[i] != '\0'; i++) {
         previous = current;
         current = new StringNode(previous, input[i]);
+        previous->setNext(current);
+      }
+    }
+    String(const String& other) {
+      if (other.firstNode == nullptr) {
+        this->firstNode = nullptr;
+        return;
+      }
+      StringNode* otherCurrent = other.firstNode;
+
+      StringNode* current = new StringNode(nullptr, otherCurrent->getChar());
+      StringNode* previous = nullptr;
+      this->firstNode = current;
+      while (otherCurrent->next() != nullptr) {
+        otherCurrent = otherCurrent->next();
+        
+        previous = current;
+        current = new StringNode(previous, otherCurrent->getChar());
         previous->setNext(current);
       }
     }
@@ -66,14 +84,15 @@ class String {
       if (loc < 0) {
         return nullptr;
       }
-      StringNode* current = firstNode;
+      StringNode* current = this->firstNode;
       for (int i=0; i<loc && current != nullptr; i++) {
         current = current->next();
       }
       return current;
     }
     ~String() {
-      StringNode* current = firstNode;
+      StringNode* previous = nullptr;
+      StringNode* current = this->firstNode;
       while (current != nullptr) {
         previous = current;
         current = current->next();
@@ -82,7 +101,7 @@ class String {
     }
 }
 ostream& operator<<(ostream& os, const String& string) {
-  StringNode* current = string->getNode(0);
+  StringNode* current = string.getNode(0);
   if (current == nullptr) {
     return os; //no text found
   }
