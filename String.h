@@ -111,3 +111,19 @@ ostream& operator<<(ostream& os, const String& string) {
   }
   return os;
 }
+bool operator==(const String& first, const String& second) {
+  StringNode* firstCurrent = first.getNode(0);
+  StringNode* secondCurrent = second.getNode(0);
+  while (first != nullptr && second != nullptr) {
+    if (firstCurrent->getChar() != secondCurrent->getChar()) {
+      return false;
+    }
+    firstCurrent = firstCurrent->next();
+    secondCurrent = secondCurrent->next();
+  }
+  if (firstCurrent == nullptr && secondCurrent == nullptr) {
+    return true;
+  } else {
+    return false;
+  }
+}
