@@ -1,3 +1,7 @@
+#pragma once
+
+#include "Student.h"
+
 class Node {
   private:
     Node* next = nullptr;
@@ -8,4 +12,4 @@ class Node {
     void setNext(Node* node);
     Student* getStudent();
     ~Node() = default;
-}
+};

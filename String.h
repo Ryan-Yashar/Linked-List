@@ -114,7 +114,7 @@ class String {
       }
     }
 };
-ostream& operator<<(ostream& os, const String& string) {
+inline ostream& operator<<(ostream& os, const String& string) {
   StringNode* current = string.getNode(0);
   if (current == nullptr) {
     return os; //no text found
@@ -125,10 +125,10 @@ ostream& operator<<(ostream& os, const String& string) {
   }
   return os;
 }
-bool operator==(const String& first, const String& second) {
+inline bool operator==(const String& first, const String& second) {
   StringNode* firstCurrent = first.getNode(0);
   StringNode* secondCurrent = second.getNode(0);
-  while (first != nullptr && second != nullptr) {
+  while (firstCurrent != nullptr && secondCurrent != nullptr) {
     if (firstCurrent->getChar() != secondCurrent->getChar()) {
       return false;
     }
